@@ -1,0 +1,17 @@
+FROM jupyter/scipy-notebook:latest
+
+USER root
+
+# Install additional packages
+RUN pip install --no-cache-dir \
+    yfinance \
+    alpha-vantage \
+    cvxpy \
+    PyPortfolioOpt \
+    statsmodels \
+    plotly \
+    seaborn
+
+USER jovyan
+
+WORKDIR /home/jovyan/work
